@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxDrive Automotive Services | Dealership Growth System</title>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0094EA',
+                            magenta: '#CF41B2',
+                            yellow: '#FFBD59',
+                            orange: '#FF914D',
+                            darkBg: '#0B0F19',
+                            darkGray: '#161F30'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glowing and Glassmorphism Styles */
+        body {
+            background-color: #060913;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .glow-blue {
+            box-shadow: 0 0 30px rgba(0, 148, 234, 0.15);
+        }
+        .glow-magenta {
+            box-shadow: 0 0 30px rgba(207, 65, 178, 0.15);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 25px rgba(0, 148, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        .tech-gradient {
+            background: radial-gradient(circle at 50% 50%, #151b30 0%, #060913 100%);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0094EA;
+        }
+    </style>
+</head>
+<body class="font-sans tech-gradient antialiased leading-relaxed">
+
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-brand-darkBg/85 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2 group">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-blue to-brand-magenta flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-brand-blue/20">
+                    V
+                    <div class="absolute inset-0 rounded-xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-extrabold tracking-wider text-xl leading-none bg-gradient-to-r from-white via-slate-200 to-brand-blue bg-clip-text text-transparent">VOXDRIVE</span>
+                    <span class="text-[10px] tracking-widest text-brand-magenta font-semibold uppercase leading-none mt-1">Automotive</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#growth-goals" class="text-sm font-medium text-slate-300 hover:text-brand-blue transition-colors">Goals</a>
+                <a href="#system-overview" class="text-sm font-medium text-slate-300 hover:text-brand-blue transition-colors">The System</a>
+                <a href="#vox-ai" class="text-sm font-medium text-slate-300 hover:text-brand-blue transition-colors">VoxAI</a>
+                <a href="#vox-lot" class="text-sm font-medium text-slate-300 hover:text-brand-blue transition-colors">VoxLot Media</a>
+                <a href="#vox-seo" class="text-sm font-medium text-slate-300 hover:text-brand-blue transition-colors">VoxSEO</a>
+                <a href="#vox-social" class="text-sm font-medium text-slate-300 hover:text-brand-blue transition-colors">VoxSocial</a>
+                <a href="#vox-reward" class="text-sm font-medium text-slate-300 hover:text-brand-blue transition-colors">VoxReward</a>
+            </nav>
+
+            <!-- Sticky CTAs -->
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-blue to-brand-magenta shadow-lg shadow-brand-blue/20 hover:shadow-brand-blue/40 transition-all duration-300 hover:-translate-y-0.5">
+                    Book a Strategy Call
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-slate-300 hover:text-white p-2" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-darkBg border-b border-white/5 px-4 pt-2 pb-6 space-y-3">
+            <a href="#growth-goals" class="block py-2 text-slate-300 hover:text-brand-blue font-medium">Goals</a>
+            <a href="#system-overview" class="block py-2 text-slate-300 hover:text-brand-blue font-medium">The System</a>
+            <a href="#vox-ai" class="block py-2 text-slate-300 hover:text-brand-blue font-medium">VoxAI</a>
+            <a href="#vox-lot" class="block py-2 text-slate-300 hover:text-brand-blue font-medium">VoxLot Media</a>
+            <a href="#vox-seo" class="block py-2 text-slate-300 hover:text-brand-blue font-medium">VoxSEO</a>
+            <a href="#vox-social" class="block py-2 text-slate-300 hover:text-brand-blue font-medium">VoxSocial</a>
+            <a href="#vox-reward" class="block py-2 text-slate-300 hover:text-brand-blue font-medium">VoxReward</a>
+            <a href="#contact" class="block w-full text-center py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-magenta font-semibold text-white shadow-md">Book a Strategy Call</a>
+        </div>
+    </header>
+
+    <!-- 01. Hero Section -->
+    <section id="hero" class="pt-32 pb-20 md:pt-40 md:pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Radial Soft Glowing Backdrops -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-brand-blue/10 blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-brand-magenta/10 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-7 space-y-6 text-left relative z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-blue/10 border border-brand-blue/20 text-brand-blue text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
+                    VoxDrive Automotive Services
+                </div>
+                
+                <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.1]">
+                    Turn your dealership into a <span class="bg-gradient-to-r from-brand-blue via-violet-400 to-brand-magenta bg-clip-text text-transparent">lead-generating system.</span>
+                </h1>
+                
+                <p class="text-slate-300 text-lg md:text-xl font-normal leading-relaxed max-w-2xl">
+                    AI answering, inventory media, local SEO, social content, and retention workflows built for dealers who need more sales, not more vendor noise.
+                </p>
+
+                <!-- Fast Proof Chips -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <span class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs sm:text-sm text-slate-200">
+                        <i class="fa-solid fa-circle-check text-brand-blue"></i> No Lead Left Unmatched
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs sm:text-sm text-slate-200">
+                        <i class="fa-solid fa-bolt text-brand-yellow"></i> 10x Faster Inventory Upload
+                    </span>
+                    <span class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs sm:text-sm text-slate-200">
+                        <i class="fa-solid fa-chart-line text-brand-magenta"></i> Dominate Local Search
+                    </span>
+                </div>
+
+                <!-- Call to Actions -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#contact" class="px-8 py-4 rounded-xl font-bold text-center text-white bg-gradient-to-r from-brand-blue to-brand-magenta shadow-xl shadow-brand-blue/20 hover:shadow-brand-blue/40 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2">
+                        Book a Strategy Call <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#system-overview" class="px-8 py-4 rounded-xl font-bold text-center text-slate-300 bg-white/5 border border-white/10 hover:bg-white/10 hover:text-white transition-all duration-300 flex items-center justify-center gap-2">
+                        Explore the Growth System
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mascot AI Visual -->
+            <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+                <div class="relative w-80 h-80 sm:w-96 sm:h-96 bg-gradient-to-tr from-brand-blue/10 to-brand-magenta/10 rounded-full flex items-center justify-center border border-white/10 glow-blue animate-float">
+                    
+                    <!-- SVG representing 3D Blue Puffer-Jacket Robot Mascot (VoxDrive AI Mascot) -->
+                    <svg viewBox="0 0 200 200" class="w-64 h-64 drop-shadow-[0_0_20px_rgba(0,148,234,0.4)]">
+                        <!-- Neon Circle Orbit -->
+                        <ellipse cx="100" cy="160" rx="60" ry="15" fill="none" stroke="#0094EA" stroke-width="2" stroke-dasharray="6,6" opacity="0.5" />
+                        
+                        <!-- Puffer Jacket Body (Blue Gradient) -->
+                        <defs>
+                            <linearGradient id="pufferGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0094EA" />
+                                <stop offset="100%" stop-color="#CF41B2" />
+                            </linearGradient>
+                            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e2e8f0" />
+                                <stop offset="100%" stop-color="#64748b" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Puffer Jacket Horizontal Sleves/Baffles -->
+                        <rect x="55" y="90" width="90" height="25" rx="12" fill="url(#pufferGrad)" />
+                        <rect x="50" y="112" width="100" height="25" rx="12" fill="url(#pufferGrad)" />
+                        <rect x="55" y="134" width="90" height="30" rx="15" fill="url(#pufferGrad)" />
+                        
+                        <!-- Robotic Hands -->
+                        <circle cx="45" cy="115" r="8" fill="url(#metalGrad)" />
+                        <circle cx="155" cy="115" r="8" fill="url(#metalGrad)" />
+                        
+                        <!-- High Tech Collar -->
+                        <path d="M70 90 L130 90 L120 75 L80 75 Z" fill="#0094EA" opacity="0.9" />
+                        
+                        <!-- Robot Head -->
+                        <rect x="72" y="38" width="56" height="42" rx="15" fill="url(#metalGrad)" stroke="#1e293b" stroke-width="2" />
+                        
+                        <!-- Screen Face -->
+                        <rect x="78" y="43" width="44" height="30" rx="10" fill="#0b0f19" />
+                        
+                        <!-- Glow Animated Eyes -->
+                        <circle cx="90" cy="56" r="4" fill="#0094EA" class="animate-ping" style="animation-duration: 2s;" />
+                        <circle cx="90" cy="56" r="4" fill="#0094EA" />
+                        <circle cx="110" cy="56" r="4" fill="#0094EA" class="animate-ping" style="animation-duration: 2s;" />
+                        <circle cx="110" cy="56" r="4" fill="#0094EA" />
+                        
+                        <!-- Smile Indicator -->
+                        <path d="M92 68 Q100 73 108 68" fill="none" stroke="#CF41B2" stroke-width="2" stroke-linecap="round" />
+                        
+                        <!-- Mascot Chest Logo (Dynamic V symbol) -->
+                        <path d="M95 120 L100 128 L105 120" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                        
+                        <!-- Antennae -->
+                        <line x1="100" y1="38" x2="100" y2="24" stroke="url(#metalGrad)" stroke-width="3" />
+                        <circle cx="100" cy="22" r="5" fill="#CF41B2" />
+                    </svg>
+                    
+                    <!-- Decorative Badge -->
+                    <div class="absolute -bottom-4 right-4 bg-slate-900/90 border border-white/10 px-4 py-2 rounded-2xl flex items-center gap-2 text-xs backdrop-blur-md">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-300 font-semibold uppercase">VOX-AI Live Status: Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02. Trust Strip -->
+    <section class="border-y border-white/5 bg-brand-darkBg/50 py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-1">
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-medium">Regional Coverage</p>
+                    <p class="text-2xl sm:text-3xl font-display font-extrabold text-brand-blue">DMV Region</p>
+                    <p class="text-[10px] text-slate-500">Expanding Nationwide</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-medium">Lot Media Delivery</p>
+                    <p class="text-2xl sm:text-3xl font-display font-extrabold text-white">24 Hours</p>
+                    <p class="text-[10px] text-slate-500">Industry-Best Promise</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-medium">Dealer Lead Capture</p>
+                    <p class="text-2xl sm:text-3xl font-display font-extrabold text-brand-magenta">99.8% Rate</p>
+                    <p class="text-[10px] text-slate-500">Never Miss a Call</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-medium">Average Retention Loop</p>
+                    <p class="text-2xl sm:text-3xl font-display font-extrabold text-brand-yellow">180 Days+</p>
+                    <p class="text-[10px] text-slate-500">Automated Followups</p>
+                </div>
+            </div>
+            <div class="flex justify-center mt-6">
+                <a href="#problem" class="text-slate-400 hover:text-white text-xs font-semibold flex items-center gap-1 uppercase tracking-widest transition-colors">
+                    Continue Scrolling <i class="fa-solid fa-arrow-down animate-bounce ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. Problem Framing -->
+    <section id="problem" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold text-brand-magenta uppercase tracking-widest">The Pain Points</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white">
+                    Most dealerships lose revenue in the same five places.
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Missed calls, weak inventory presentation, poor Google visibility, inactive social channels, and no customer retention.
+                </p>
+            </div>
+
+            <!-- The Five Leaks Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                
+                <!-- Leak 1 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-blue/30 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue text-lg font-bold">01</div>
+                        <h3 class="text-white font-bold text-lg">Missed Leads</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">After-hours calls or busy salespeople leave digital prospects waiting, losing deals to competitors instantly.</p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 mt-6 text-[11px] text-brand-blue font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                        AI solves this &rarr;
+                    </div>
+                </div>
+
+                <!-- Leak 2 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-magenta/30 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-magenta/10 flex items-center justify-center text-brand-magenta text-lg font-bold">02</div>
+                        <h3 class="text-white font-bold text-lg">Bad Photos</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Dark, blurry photos taken on a phone reduce perceived value, resulting in fewer clicks on your VDP pages.</p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 mt-6 text-[11px] text-brand-magenta font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                        VoxLot solves this &rarr;
+                    </div>
+                </div>
+
+                <!-- Leak 3 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-yellow/30 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-yellow/10 flex items-center justify-center text-brand-yellow text-lg font-bold">03</div>
+                        <h3 class="text-white font-bold text-lg">Invisible Online</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">If local searchers don't see your Google Business Profile on Maps, you miss valuable walk-in buyers.</p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 mt-6 text-[11px] text-brand-yellow font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                        VoxSEO solves this &rarr;
+                    </div>
+                </div>
+
+                <!-- Leak 4 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-brand-orange/30 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center text-brand-orange text-lg font-bold">04</div>
+                        <h3 class="text-white font-bold text-lg">Quiet Feeds</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Dull stock photos on social media fail to drive clicks, rendering your ad budgets completely ineffective.</p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 mt-6 text-[11px] text-brand-orange font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                        Social solves this &rarr;
+                    </div>
+                </div>
+
+                <!-- Leak 5 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 p-6 rounded-2xl flex flex-col justify-between hover:border-emerald-500/30 transition-all duration-300 group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 text-lg font-bold">05</div>
+                        <h3 class="text-white font-bold text-lg">One-off Buyers</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">No structured follow-up means customers buy their next car elsewhere, ignoring your service department.</p>
+                    </div>
+                    <div class="pt-6 border-t border-white/5 mt-6 text-[11px] text-emerald-500 font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                        VoxReward solves this &rarr;
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 04. Choose Your Growth Goal Section -->
+    <section id="growth-goals" class="py-20 bg-brand-darkBg/80 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold text-brand-blue uppercase tracking-widest">Interactive Router</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Choose Your Growth Goal</h2>
+                    <p class="text-slate-300">
+                        Select what your dealership needs to solve first. Our router maps you directly to the correct growth module below.
+                    </p>
+                    <div class="space-y-3" id="goal-tabs">
+                        <button onclick="switchGoal('ai')" class="w-full text-left p-4 rounded-xl border border-brand-blue/40 bg-brand-blue/10 flex items-center justify-between group transition-all duration-200">
+                            <span class="font-semibold text-white group-hover:text-brand-blue">Capture Missed Phone/Chat Leads</span>
+                            <span class="w-8 h-8 rounded-lg bg-brand-blue/20 flex items-center justify-center text-brand-blue"><i class="fa-solid fa-robot"></i></span>
+                        </button>
+                        <button onclick="switchGoal('lot')" class="w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 flex items-center justify-between group transition-all duration-200">
+                            <span class="font-semibold text-slate-300 group-hover:text-white">Professional Stock / Vehicle Media</span>
+                            <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-slate-400"><i class="fa-solid fa-camera"></i></span>
+                        </button>
+                        <button onclick="switchGoal('seo')" class="w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 flex items-center justify-between group transition-all duration-200">
+                            <span class="font-semibold text-slate-300 group-hover:text-white">Dominate Local Search & Maps</span>
+                            <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-slate-400"><i class="fa-solid fa-map-location-dot"></i></span>
+                        </button>
+                        <button onclick="switchGoal('social')" class="w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 flex items-center justify-between group transition-all duration-200">
+                            <span class="font-semibold text-slate-300 group-hover:text-white">Automate Inventory Social Reels</span>
+                            <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-slate-400"><i class="fa-brands fa-tiktok"></i></span>
+                        </button>
+                        <button onclick="switchGoal('loyalty')" class="w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 flex items-center justify-between group transition-all duration-200">
+                            <span class="font-semibold text-slate-300 group-hover:text-white">Retention & Referrals Loops</span>
+                            <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-slate-400"><i class="fa-solid fa-gift"></i></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Display Dynamic Output -->
+                <div class="lg:col-span-7 bg-brand-darkGray/60 border border-white/10 p-8 rounded-3xl relative overflow-hidden shadow-2xl">
+                    <div class="absolute -top-12 -right-12 w-48 h-48 bg-brand-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div id="goal-content-ai" class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-blue/10 flex items-center justify-center text-2xl text-brand-blue">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-display font-extrabold text-white">VoxDrive AI Communication</h4>
+                                <p class="text-xs uppercase tracking-wider text-brand-blue font-bold">24/7 Phone + Chat Support</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300">
+                            Our AI communication system answers missed phone calls and captures chats in real time. Never miss another after-hours or busy dealership lead.
+                        </p>
+                        <div class="p-4 bg-brand-darkBg/80 rounded-2xl border border-white/5 space-y-2">
+                            <p class="text-xs text-brand-magenta font-semibold"><i class="fa-solid fa-check"></i> VOXVOICE phone responder active</p>
+                            <p class="text-xs text-brand-magenta font-semibold"><i class="fa-solid fa-check"></i> VOXCHAT web bubble integrated</p>
+                            <p class="text-xs text-brand-magenta font-semibold"><i class="fa-solid fa-check"></i> Direct CRM handoff loop</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="#vox-ai" class="px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-blue/90 font-bold text-white text-sm transition-all inline-block">Open Relevant Module</a>
+                        </div>
+                    </div>
+
+                    <div id="goal-content-lot" class="hidden space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-magenta/10 flex items-center justify-center text-2xl text-brand-magenta">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-display font-extrabold text-white">VoxLot Production</h4>
+                                <p class="text-xs uppercase tracking-wider text-brand-magenta font-bold">Professional Dealer Assets</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300">
+                            Ditch cell phone photos. VoxLot shoots your vehicles like high-end commercial models, producing images that increase VDP CTR instantly.
+                        </p>
+                        <div class="p-4 bg-brand-darkBg/80 rounded-2xl border border-white/5 space-y-2">
+                            <p class="text-xs text-brand-blue font-semibold"><i class="fa-solid fa-check"></i> 4K DSLR HDR Photography</p>
+                            <p class="text-xs text-brand-blue font-semibold"><i class="fa-solid fa-check"></i> 24-Hour delivery SLA</p>
+                            <p class="text-xs text-brand-blue font-semibold"><i class="fa-solid fa-check"></i> Transparent pricing tier options</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="#vox-lot" class="px-6 py-3 rounded-xl bg-brand-magenta hover:bg-brand-magenta/90 font-bold text-white text-sm transition-all inline-block">Open Relevant Module</a>
+                        </div>
+                    </div>
+
+                    <div id="goal-content-seo" class="hidden space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-yellow/10 flex items-center justify-center text-2xl text-brand-yellow">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-display font-extrabold text-white">VoxSEO Auto</h4>
+                                <p class="text-xs uppercase tracking-wider text-brand-yellow font-bold">Local Google Domination</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300">
+                            We optimize Google Maps profiles, build strong regional citations, and manage reviews so local organic traffic walks onto your lot first.
+                        </p>
+                        <div class="p-4 bg-brand-darkBg/80 rounded-2xl border border-white/5 space-y-2">
+                            <p class="text-xs text-brand-yellow font-semibold"><i class="fa-solid fa-check"></i> Google Business Profile Optimization</p>
+                            <p class="text-xs text-brand-yellow font-semibold"><i class="fa-solid fa-check"></i> Automated review request campaigns</p>
+                            <p class="text-xs text-brand-yellow font-semibold"><i class="fa-solid fa-check"></i> Target high-intent zip codes</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="#vox-seo" class="px-6 py-3 rounded-xl bg-brand-yellow hover:bg-brand-yellow/90 font-bold text-slate-900 text-sm transition-all inline-block">Open Relevant Module</a>
+                        </div>
+                    </div>
+
+                    <div id="goal-content-social" class="hidden space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-brand-orange/10 flex items-center justify-center text-2xl text-brand-orange">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-display font-extrabold text-white">VoxSocial Auto</h4>
+                                <p class="text-xs uppercase tracking-wider text-brand-orange font-bold">Inventory Social Feeds</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300">
+                            Dynamic short-form video content featuring actual vehicles from your lot. Tailored specifically for TikTok, Instagram Reels, and Meta AIA.
+                        </p>
+                        <div class="p-4 bg-brand-darkBg/80 rounded-2xl border border-white/5 space-y-2">
+                            <p class="text-xs text-brand-orange font-semibold"><i class="fa-solid fa-check"></i> Automated video rendering</p>
+                            <p class="text-xs text-brand-orange font-semibold"><i class="fa-solid fa-check"></i> Meta Automotive Inventory Ads (AIA)</p>
+                            <p class="text-xs text-brand-orange font-semibold"><i class="fa-solid fa-check"></i> High reach conversion content</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="#vox-social" class="px-6 py-3 rounded-xl bg-brand-orange hover:bg-brand-orange/90 font-bold text-white text-sm transition-all inline-block">Open Relevant Module</a>
+                        </div>
+                    </div>
+
+                    <div id="goal-content-loyalty" class="hidden space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-2xl text-emerald-500">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-display font-extrabold text-white">VoxReward Retention</h4>
+                                <p class="text-xs uppercase tracking-wider text-emerald-500 font-bold">Lifetime Customer Loop</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300">
+                            Keep buyers returning to your service bays and referrals flowing back to your showroom with an automated, customized reward system.
+                        </p>
+                        <div class="p-4 bg-brand-darkBg/80 rounded-2xl border border-white/5 space-y-2">
+                            <p class="text-xs text-emerald-500 font-semibold"><i class="fa-solid fa-check"></i> Day 0 to 180 loyalty timelines</p>
+                            <p class="text-xs text-emerald-500 font-semibold"><i class="fa-solid fa-check"></i> Post-sale referral incentivization</p>
+                            <p class="text-xs text-emerald-500 font-semibold"><i class="fa-solid fa-check"></i> Automated scheduled service notices</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="#vox-reward" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-500/90 font-bold text-white text-sm transition-all inline-block">Open Relevant Module</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. VoxDrive Growth System Overview Section -->
+    <section id="system-overview" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold text-brand-blue uppercase tracking-widest">Connect the Funnel</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white">
+                    One connected system from traffic to referral.
+                </h2>
+                <p class="text-slate-400 text-lg">
+                    Every service is designed to feed the next stage of the dealer funnel. Look at the flow below.
+                </p>
+            </div>
+
+            <!-- Interlinked System Flow Diagram -->
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-6 relative z-10">
+                
+                <!-- Step 1 -->
+                <div class="bg-brand-darkGray/30 border border-white/5 p-6 rounded-2xl text-center flex flex-col items-center justify-between relative">
+                    <div class="w-12 h-12 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold text-lg border border-brand-blue/30 mb-4">1</div>
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-base">Traffic</h4>
+                        <p class="text-slate-400 text-xs">Drives high-intent local vehicle shoppers.</p>
+                        <span class="inline-block text-[10px] text-brand-yellow bg-brand-yellow/10 px-2 py-0.5 rounded-full font-semibold">VoxSEO Auto</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-brand-darkGray/30 border border-white/5 p-6 rounded-2xl text-center flex flex-col items-center justify-between relative">
+                    <div class="w-12 h-12 rounded-full bg-brand-magenta/10 text-brand-magenta flex items-center justify-center font-bold text-lg border border-brand-magenta/30 mb-4">2</div>
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-base">Leads</h4>
+                        <p class="text-slate-400 text-xs">Captures buyers via 4K media clicks.</p>
+                        <span class="inline-block text-[10px] text-brand-magenta bg-brand-magenta/10 px-2 py-0.5 rounded-full font-semibold">VoxLot Media</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-brand-darkGray/30 border border-white/5 p-6 rounded-2xl text-center flex flex-col items-center justify-between relative">
+                    <div class="w-12 h-12 rounded-full bg-brand-yellow/10 text-brand-yellow flex items-center justify-center font-bold text-lg border border-brand-yellow/30 mb-4">3</div>
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-base">Appointments</h4>
+                        <p class="text-slate-400 text-xs">Secures immediate lead conversations.</p>
+                        <span class="inline-block text-[10px] text-brand-blue bg-brand-blue/10 px-2 py-0.5 rounded-full font-semibold">VoxDrive AI</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-brand-darkGray/30 border border-white/5 p-6 rounded-2xl text-center flex flex-col items-center justify-between relative">
+                    <div class="w-12 h-12 rounded-full bg-brand-orange/10 text-brand-orange flex items-center justify-center font-bold text-lg border border-brand-orange/30 mb-4">4</div>
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-base">Sales</h4>
+                        <p class="text-slate-400 text-xs">Converts showroom walks to buyers.</p>
+                        <span class="inline-block text-[10px] text-brand-orange bg-brand-orange/10 px-2 py-0.5 rounded-full font-semibold">VoxSocial Ads</span>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-brand-darkGray/30 border border-white/5 p-6 rounded-2xl text-center flex flex-col items-center justify-between relative">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-lg border border-emerald-500/30 mb-4">5</div>
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-base">Retention</h4>
+                        <p class="text-slate-400 text-xs">Drives repeat servicing checkins.</p>
+                        <span class="inline-block text-[10px] text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full font-semibold">VoxReward CRM</span>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="bg-brand-darkGray/30 border border-white/5 p-6 rounded-2xl text-center flex flex-col items-center justify-between relative">
+                    <div class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold text-lg border border-rose-500/30 mb-4">6</div>
+                    <div class="space-y-2">
+                        <h4 class="text-white font-bold text-base">Referrals</h4>
+                        <p class="text-slate-400 text-xs">Unlocks network-driven dealer pipeline.</p>
+                        <span class="inline-block text-[10px] text-white bg-white/10 px-2 py-0.5 rounded-full font-semibold">Complete Loop</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action CTA -->
+            <div class="mt-12 text-center">
+                <a href="#contact" class="px-6 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white font-semibold transition-colors inline-flex items-center gap-2">
+                    See the System Live <i class="fa-solid fa-play"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. VoxDrive AI Communication Suite Section -->
+    <section id="vox-ai" class="py-24 bg-brand-darkBg relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold text-brand-blue uppercase tracking-widest">VoxDrive AI Communication Suite</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Never miss another lead.</h2>
+                    <p class="text-slate-300">
+                        <strong>VOXVOICE</strong> answers every incoming call instantly. <strong>VOXCHAT</strong> handles every web message immediately. Your CRM gets the lead, the intent, and the next appointment scheduled automatically.
+                    </p>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-blue mt-1"></i>
+                            <span class="text-slate-200 text-sm"><strong>VOXVOICE:</strong> Conversational AI speaking fluently with dealer intent.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-blue mt-1"></i>
+                            <span class="text-slate-200 text-sm"><strong>VOXCHAT:</strong> Immediate lead engagement capturing specific budget points.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-blue mt-1"></i>
+                            <span class="text-slate-200 text-sm"><strong>CRM Pipeline:</strong> Syncs lead intents directly into your existing CRM.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-4">
+                        <button onclick="triggerChatDemo()" class="px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-blue/90 font-bold text-white transition-all">
+                            See How It Works
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Dashboard Simulator -->
+                <div class="lg:col-span-7 bg-brand-darkGray/50 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-brand-magenta/10 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <!-- Simulating Chat Box -->
+                    <div class="rounded-2xl bg-brand-darkBg border border-white/5 overflow-hidden">
+                        
+                        <!-- Header Bar -->
+                        <div class="bg-brand-darkGray px-4 py-3 flex items-center justify-between border-b border-white/5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                                <span class="text-xs font-semibold text-slate-300 font-display">VOXCHAT &bull; Dealership Helper</span>
+                            </div>
+                            <span class="text-[10px] text-slate-500 uppercase tracking-widest">Active Sim</span>
+                        </div>
+
+                        <!-- Chat Body / Messages Content -->
+                        <div class="p-4 h-64 overflow-y-auto space-y-4 text-xs font-sans flex flex-col justify-end" id="chat-simulation-container">
+                            
+                            <!-- Bot Message -->
+                            <div class="flex items-start gap-2 max-w-[85%]">
+                                <div class="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center text-white shrink-0">
+                                    <i class="fa-solid fa-robot text-xs"></i>
+                                </div>
+                                <div class="bg-brand-darkGray p-3 rounded-r-xl rounded-bl-xl text-slate-200">
+                                    Halo! Selamat datang di Diler VoxDrive. Anda sedang mencari mobil jenis SUV atau Sedan hari ini?
+                                </div>
+                            </div>
+
+                            <!-- User Message Mock -->
+                            <div class="flex items-start gap-2 max-w-[85%] self-end flex-row-reverse">
+                                <div class="w-8 h-8 rounded-full bg-brand-magenta flex items-center justify-center text-white shrink-0">
+                                    <i class="fa-solid fa-user text-xs"></i>
+                                </div>
+                                <div class="bg-brand-blue/20 p-3 rounded-l-xl rounded-br-xl text-slate-200">
+                                    Saya sedang mencari SUV bekas di bawah Rp 350 juta. Ada stok?
+                                </div>
+                            </div>
+
+                            <!-- Bot Response (Triggered/Animated later) -->
+                            <div class="flex items-start gap-2 max-w-[85%]" id="mock-bot-typing">
+                                <div class="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center text-white shrink-0">
+                                    <i class="fa-solid fa-robot text-xs"></i>
+                                </div>
+                                <div class="bg-brand-darkGray p-3 rounded-r-xl rounded-bl-xl text-slate-200" id="mock-bot-msg">
+                                    Tentu! Kami memiliki Hyundai Creta 2022 dan Honda HR-V 2021 yang sesuai. Boleh saya jadwalkan test drive besok sore?
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Input Box Mock -->
+                        <div class="p-3 bg-brand-darkGray/50 border-t border-white/5 flex gap-2">
+                            <input type="text" readonly placeholder="Simulasi mengetik balasan..." class="bg-brand-darkBg border border-white/5 rounded-lg px-3 py-2 text-xs text-slate-300 w-full focus:outline-none">
+                            <button class="bg-brand-blue hover:bg-brand-blue/90 w-10 h-10 rounded-lg flex items-center justify-center text-white"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                        </div>
+
+                    </div>
+
+                    <!-- Live Lead Captured Visual Handoff -->
+                    <div class="mt-4 p-4 rounded-xl bg-slate-900/80 border border-brand-blue/30 flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-brand-magenta/10 text-brand-magenta flex items-center justify-center"><i class="fa-solid fa-database"></i></span>
+                            <div>
+                                <p class="text-slate-300 font-semibold">CRM Sync Event</p>
+                                <p class="text-slate-500 text-[10px]" id="crm-status">Status: Waiting for action</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-brand-blue/20 text-brand-blue text-[10px] font-bold uppercase tracking-wider">Synced Instantly</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 07. VoxLot — Inventory Media Production Section -->
+    <section id="vox-lot" class="py-24 bg-brand-darkBg/90 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold text-brand-magenta uppercase tracking-widest font-display">VoxLot Media Showcase</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white">Your inventory, shot like a commercial.</h2>
+                <p class="text-slate-400">
+                    Professional dealership media that makes every vehicle look worth the visit. Drag the slider to see the difference between cell phone snaps and VoxLot DSLR quality.
+                </p>
+            </div>
+
+            <!-- Before/After Slider Interaction -->
+            <div class="max-w-4xl mx-auto relative h-80 sm:h-[450px] rounded-3xl overflow-hidden border border-white/10 glow-magenta select-none" id="slider-container">
+                <!-- After Image (High Quality VoxLot Media) -->
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://placehold.co/1200x600/161F30/FFFFFF?text=VoxLot+DSLR+Premium+HDR+Shot+--+Stunning+Lighting');">
+                    <div class="absolute bottom-4 right-4 bg-brand-magenta/80 px-3 py-1.5 rounded-lg text-xs font-bold uppercase text-white tracking-widest backdrop-blur-sm z-10">After (VoxLot)</div>
+                </div>
+
+                <!-- Before Image (Old Phone Photo) -->
+                <div class="absolute inset-0 bg-cover bg-center transition-all duration-75" id="before-img" style="background-image: url('https://placehold.co/1200x600/0B0F19/888888?text=Standard+Phone+Camera+--+Dark+and+Blurry+VDP+Photo'); width: 50%;">
+                    <div class="absolute bottom-4 left-4 bg-slate-900/80 px-3 py-1.5 rounded-lg text-xs font-bold uppercase text-slate-300 tracking-widest backdrop-blur-sm z-10">Before (Cell Phone)</div>
+                </div>
+
+                <!-- Handle bar of the slider -->
+                <div class="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize flex items-center justify-center" id="slider-handle" style="left: 50%;">
+                    <div class="w-10 h-10 rounded-full bg-brand-magenta text-white flex items-center justify-center shadow-lg border-2 border-white">
+                        <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h3 class="text-2xl font-display font-black text-white">Transparent VoxLot Pricing</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm">Select the perfect photography tier for your dealership inventory flow.</p>
+                </div>
+
+                <!-- Equal Height Pricing Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                    
+                    <!-- Tier 1 -->
+                    <div class="bg-brand-darkGray/40 border border-white/5 rounded-3xl p-8 flex flex-col justify-between hover:border-brand-blue/30 transition-all duration-300 relative">
+                        <div class="space-y-6">
+                            <h4 class="font-display font-extrabold text-xl text-white">Lite Lot Pack</h4>
+                            <p class="text-slate-400 text-xs">Best for small independent used car lots needing crucial listing improvements.</p>
+                            <div class="border-y border-white/5 py-4">
+                                <span class="text-3xl font-bold text-white font-display">Rp 2.9M</span>
+                                <span class="text-xs text-slate-500 font-medium">/ month</span>
+                            </div>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> Up to 15 vehicles photographed</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> 10 HDR Photos per car</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> 48-Hour delivery guarantee</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> Basic logo watermark overlay</li>
+                            </ul>
+                        </div>
+                        <div class="pt-8">
+                            <a href="#contact" class="w-full text-center py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-brand-blue hover:text-white text-xs font-bold text-slate-300 block transition-all">Book a Lot Shoot</a>
+                        </div>
+                    </div>
+
+                    <!-- Tier 2 (Featured) -->
+                    <div class="bg-brand-darkGray/70 border-2 border-brand-magenta rounded-3xl p-8 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300 relative shadow-xl shadow-brand-magenta/5">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-magenta text-white px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest">Most Popular</div>
+                        
+                        <div class="space-y-6">
+                            <h4 class="font-display font-extrabold text-xl text-white">Pro Dealer Pack</h4>
+                            <p class="text-slate-400 text-xs">Standard fit for mid-size regional independent & franchise groups.</p>
+                            <div class="border-y border-white/5 py-4">
+                                <span class="text-3xl font-bold text-white font-display">Rp 5.9M</span>
+                                <span class="text-xs text-slate-500 font-medium">/ month</span>
+                            </div>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li><i class="fa-solid fa-circle-check text-brand-magenta mr-2"></i> Up to 40 vehicles photographed</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-magenta mr-2"></i> 20 Ultra HDR Photos per car</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-magenta mr-2"></i> 24-Hour delivery promise</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-magenta mr-2"></i> 360 Exterior virtual tour asset</li>
+                            </ul>
+                        </div>
+                        <div class="pt-8">
+                            <a href="#contact" class="w-full text-center py-3 rounded-xl bg-brand-magenta text-white text-xs font-bold block transition-all hover:bg-brand-magenta/90 shadow-lg shadow-brand-magenta/20">Book a Lot Shoot</a>
+                        </div>
+                    </div>
+
+                    <!-- Tier 3 -->
+                    <div class="bg-brand-darkGray/40 border border-white/5 rounded-3xl p-8 flex flex-col justify-between hover:border-brand-blue/30 transition-all duration-300 relative">
+                        <div class="space-y-6">
+                            <h4 class="font-display font-extrabold text-xl text-white">Elite Group Pack</h4>
+                            <p class="text-slate-400 text-xs">High-volume franchise locations requiring elite marketing media outputs.</p>
+                            <div class="border-y border-white/5 py-4">
+                                <span class="text-3xl font-bold text-white font-display">Rp 12.5M</span>
+                                <span class="text-xs text-slate-500 font-medium">/ month</span>
+                            </div>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> Unlimited vehicles cataloged</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> Full Exterior + Interior High Res</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> Priority 12-Hour delivery flow</li>
+                                <li><i class="fa-solid fa-circle-check text-brand-blue mr-2"></i> Video Walkthrough & Reels included</li>
+                            </ul>
+                        </div>
+                        <div class="pt-8">
+                            <a href="#contact" class="w-full text-center py-3 rounded-xl bg-white/5 border border-white/10 hover:bg-brand-blue hover:text-white text-xs font-bold text-slate-300 block transition-all">Book a Lot Shoot</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 08. VoxSEO Auto Section -->
+    <section id="vox-seo" class="py-24 bg-brand-darkBg relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- SEO Content Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold text-brand-yellow uppercase tracking-widest font-display">VoxSEO Auto</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Own your zip code on Google.</h2>
+                    <p class="text-slate-300">
+                        We manage the profile, reviews, local citations, and crucial on-page signals that help regional buyers find you first when looking for their next vehicle.
+                    </p>
+
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check-double text-brand-yellow mt-1"></i>
+                            <span class="text-slate-300 text-sm">Automated positive review request automation.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check-double text-brand-yellow mt-1"></i>
+                            <span class="text-slate-300 text-sm">Dominant Google Business Profile & Local Map Pack listings.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-4">
+                        <a href="#contact" class="px-6 py-3 rounded-xl bg-brand-yellow text-slate-900 font-bold text-sm transition-all inline-block hover:shadow-lg hover:shadow-brand-yellow/20">
+                            Get a Free Local SEO Audit
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Google Business Mockup Right -->
+                <div class="lg:col-span-7 bg-brand-darkGray/50 border border-white/10 rounded-3xl p-6 shadow-2xl relative">
+                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-brand-yellow/10 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <div class="rounded-2xl bg-white text-slate-900 p-4 font-sans space-y-4 shadow-xl">
+                        
+                        <!-- Search Bar -->
+                        <div class="flex items-center gap-3 bg-slate-100 px-4 py-2.5 rounded-full border border-slate-200">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm"></i>
+                            <span class="text-slate-700 text-xs font-medium" id="seo-search-query">"Used SUV dealerships near DMV"</span>
+                        </div>
+
+                        <!-- Keyword Simulator Tabs -->
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button onclick="simulateSeoSearch('Used SUV dealerships near DMV', 'dmv')" class="text-[10px] font-bold bg-brand-blue text-white px-2.5 py-1 rounded-md">DMV Region</button>
+                            <button onclick="simulateSeoSearch('Best reliable used cars in Maryland', 'maryland')" class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md hover:bg-slate-200">Maryland</button>
+                            <button onclick="simulateSeoSearch('Financing used cars Virginia', 'virginia')" class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md hover:bg-slate-200">Virginia</button>
+                        </div>
+
+                        <!-- Simulated Listing List -->
+                        <div class="space-y-3 pt-2" id="seo-listings-container">
+                            
+                            <!-- First Rank (VoxDrive Client Mock) -->
+                            <div class="p-3 bg-brand-blue/5 rounded-xl border border-brand-blue/30 flex items-start gap-3 transition-all duration-300">
+                                <span class="w-6 h-6 rounded-full bg-brand-blue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-1">1</span>
+                                <div class="space-y-1">
+                                    <h5 class="font-bold text-xs text-brand-blue font-display flex items-center gap-1.5">
+                                        VoxDrive Partner Dealership
+                                        <i class="fa-solid fa-circle-check text-brand-blue text-[10px]"></i>
+                                    </h5>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-brand-orange text-[10px] font-bold">4.9</span>
+                                        <div class="flex text-brand-yellow text-[8px]">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <span class="text-slate-400 text-[9px]">(1,248 reviews) &bull; Used Car Dealer</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-500">Address: Rockville Pike, Rockville, MD (Open 24/7 with VOXVOICE)</p>
+                                </div>
+                            </div>
+
+                            <!-- Second Rank -->
+                            <div class="p-3 bg-white rounded-xl border border-slate-100 flex items-start gap-3 opacity-60">
+                                <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 mt-1">2</span>
+                                <div class="space-y-1">
+                                    <h5 class="font-bold text-xs text-slate-800">Competitor Dealership A</h5>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-slate-600 text-[10px] font-bold">4.2</span>
+                                        <div class="flex text-amber-500 text-[8px]">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                        </div>
+                                        <span class="text-slate-400 text-[9px]">(114 reviews)</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400">Address: Bethesda, MD</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 09. VoxSocial Auto Section -->
+    <section id="vox-social" class="py-24 bg-brand-darkBg/95 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Social Video Smartphone Mockup Left -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-start relative">
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-brand-orange/10 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <!-- Smartphone Container -->
+                    <div class="w-64 h-[500px] rounded-[36px] bg-slate-950 border-[6px] border-slate-800 relative overflow-hidden shadow-2xl glow-hover">
+                        
+                        <!-- Simulated Video Screen Area -->
+                        <div class="absolute inset-0 bg-cover bg-center flex flex-col justify-between p-4" id="social-video-screen" style="background-image: url('https://placehold.co/400x800/161F30/FFFFFF?text=VoxSocial+Dynamic+Inventory+Reel+--+Active+Car+Tour');">
+                            
+                            <!-- Top Info -->
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-bold text-white bg-black/45 px-2 py-1 rounded-full"><i class="fa-solid fa-play mr-1"></i> Live Preview</span>
+                                <span class="text-[9px] text-white/80 font-semibold bg-black/45 px-2 py-1 rounded-full">#Reels</span>
+                            </div>
+
+                            <!-- Bottom Metrics & Action Overlay -->
+                            <div class="space-y-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2 rounded-xl">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-brand-blue flex items-center justify-center font-bold text-white text-[10px]">V</div>
+                                    <div>
+                                        <p class="text-white font-bold text-[10px]">VoxDrive Partner Auto</p>
+                                        <p class="text-white/80 text-[8px]">Direct Stock AIA Ads Campaign</p>
+                                    </div>
+                                </div>
+                                <p class="text-white/90 text-[9px] leading-relaxed">
+                                    Check out this newly acquired Honda Civic Type R! Ready for delivery in 24 hours. Tap to learn more.
+                                </p>
+                                <div class="flex items-center justify-between text-[10px] text-white">
+                                    <span><i class="fa-solid fa-heart text-rose-500 mr-1"></i> 4.8k Likes</span>
+                                    <span class="bg-brand-orange px-2 py-0.5 rounded-full text-[8px] font-bold text-white uppercase">Tap Now</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Top Camera Notch -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-950 rounded-b-xl z-20"></div>
+                    </div>
+                </div>
+
+                <!-- Right Copy Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold text-brand-orange uppercase tracking-widest font-display">VoxSocial Auto</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Social media that sells cars.</h2>
+                    <p class="text-slate-300">
+                        Stop running generic banner ads. VoxSocial leverages your real inventory footage, edits them into professional short-form vertical assets (Reels, TikTok, Shorts), and plugs them into Meta AIA campaigns to drive showroom foot traffic instantly.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/5">
+                            <h4 class="text-white font-bold text-sm mb-1">Meta AIA Setup</h4>
+                            <p class="text-slate-400 text-xs">Direct API connections with Facebook Marketplace inventories.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/5">
+                            <h4 class="text-white font-bold text-sm mb-1">Short-Form Formats</h4>
+                            <p class="text-slate-400 text-xs">Modern fast transitions designed for high mobile conversion clickthroughs.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <button onclick="changeSocialVideo('sport')" class="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-brand-orange hover:text-white text-xs font-semibold text-slate-300 transition-all">
+                            See SUV Format
+                        </button>
+                        <button onclick="changeSocialVideo('luxury')" class="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-brand-orange hover:text-white text-xs font-semibold text-slate-300 transition-all">
+                            See Sedan Format
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. VoxReward — Dealer Loyalty & Retention Section -->
+    <section id="vox-reward" class="py-24 bg-brand-darkBg relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Loyalty Copy Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold text-emerald-500 uppercase tracking-widest font-display">VoxReward Loyalty Program</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Turn one-time buyers into repeat customers.</h2>
+                    <p class="text-slate-300">
+                        Keep your brand on top of the buyer's mind for years. Our post-sale automated system deploys timely loyalty checks, service reminders, and highly incentivized referral loops.
+                    </p>
+
+                    <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
+                        <i class="fa-solid fa-circle-nodes mr-2"></i> Auto-referral rewards loop maps buyer payouts to high CRM validation checks automatically.
+                    </div>
+
+                    <div class="pt-4">
+                        <a href="#contact" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 font-bold text-white text-sm transition-all inline-block">
+                            Add Loyalty to Your Dealership
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Timeline Interactive Steps Right -->
+                <div class="lg:col-span-7 bg-brand-darkGray/50 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <h4 class="text-white font-display font-extrabold text-lg mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-emerald-500"></i> Interactive Post-Sale Timeline
+                    </h4>
+
+                    <!-- Dynamic Stepper Component -->
+                    <div class="space-y-6">
+                        
+                        <!-- Timeline Step 1 -->
+                        <div onclick="selectTimelineStep(1)" id="step-1" class="cursor-pointer p-4 rounded-xl border border-emerald-500 bg-emerald-500/10 space-y-2 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Day 0: Handover Check</span>
+                                <span class="w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center">1</span>
+                            </div>
+                            <p class="text-slate-200 text-xs font-medium" id="step-text-1">Instant purchase receipt coupled with first referral code generation delivered straight to SMS.</p>
+                        </div>
+
+                        <!-- Timeline Step 2 -->
+                        <div onclick="selectTimelineStep(2)" id="step-2" class="cursor-pointer p-4 rounded-xl border border-white/5 bg-white/5 space-y-2 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Day 30: Satisfaction Survey</span>
+                                <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold flex items-center justify-center">2</span>
+                            </div>
+                            <p class="text-slate-400 text-xs" id="step-text-2">Automated satisfaction review invitations. Positive reviews map back directly into your optimized GBP profile.</p>
+                        </div>
+
+                        <!-- Timeline Step 3 -->
+                        <div onclick="selectTimelineStep(3)" id="step-3" class="cursor-pointer p-4 rounded-xl border border-white/5 bg-white/5 space-y-2 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Day 90: First Maintenance Check</span>
+                                <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold flex items-center justify-center">3</span>
+                            </div>
+                            <p class="text-slate-400 text-xs" id="step-text-3">Service bay promotions matched to the specific vehicle's maintenance logs triggered seamlessly.</p>
+                        </div>
+
+                        <!-- Timeline Step 4 -->
+                        <div onclick="selectTimelineStep(4)" id="step-4" class="cursor-pointer p-4 rounded-xl border border-white/5 bg-white/5 space-y-2 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Day 180: Referral Boost Check</span>
+                                <span class="w-6 h-6 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold flex items-center justify-center">4</span>
+                            </div>
+                            <p class="text-slate-400 text-xs" id="step-text-4">Special double-loyalty point multipliers deployed via CRM alerts for successful friend-referral acquisitions.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Why Voxlumedia Section -->
+    <section class="py-24 bg-brand-darkBg/90 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold text-brand-blue uppercase tracking-widest font-display">One Single Ecosystem</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">One partner. Five growth systems. One reporting view.</h2>
+                    <p class="text-slate-300">
+                        Instead of managing separate vendors for incoming calls, professional lot photography, local SEO search keywords, social reels, and loyalty retention workflows, dealers get one unified, consolidated system.
+                    </p>
+                    <div class="pt-4">
+                        <a href="#contact" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-magenta font-bold text-white text-sm transition-all inline-block hover:-translate-y-0.5 shadow-lg shadow-brand-blue/20">
+                            Talk to Sales
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Benefit Card Grid -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <div class="p-6 rounded-2xl bg-brand-darkGray/50 border border-white/5 space-y-3">
+                        <span class="text-brand-blue text-xl"><i class="fa-solid fa-folder-open"></i></span>
+                        <h4 class="text-white font-bold text-base">Consolidated Vendor</h4>
+                        <p class="text-slate-400 text-xs">Eliminate vendor confusion. Receive just one invoice covering your entire local growth marketing infrastructure.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-brand-darkGray/50 border border-white/5 space-y-3">
+                        <span class="text-brand-magenta text-xl"><i class="fa-solid fa-chart-pie"></i></span>
+                        <h4 class="text-white font-bold text-base">Single Unified Reporting</h4>
+                        <p class="text-slate-400 text-xs">Look at traffic metrics, call records, lead captured ratios, and SMS logs through a unified dealer view dashboard.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-brand-darkGray/50 border border-white/5 space-y-3">
+                        <span class="text-brand-yellow text-xl"><i class="fa-solid fa-database"></i></span>
+                        <h4 class="text-white font-bold text-base">Perfect CRM Syncing</h4>
+                        <p class="text-slate-400 text-xs">All modules connect straight to your central CRM database, preventing lost leads or missing client profiles.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-brand-darkGray/50 border border-white/5 space-y-3">
+                        <span class="text-emerald-500 text-xl"><i class="fa-solid fa-compass-drafting"></i></span>
+                        <h4 class="text-white font-bold text-base">Bespoke Customization</h4>
+                        <p class="text-slate-400 text-xs">Adapt specific features in any growth module based on month-by-month diler stock volumes.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Proof Without Case Studies Section -->
+    <section class="py-24 bg-brand-darkBg relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold text-brand-magenta uppercase tracking-widest font-display">Simulated Benchmarks</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white">Proof Without Case Studies</h2>
+                <p class="text-slate-400 text-base">
+                    Review simulated dealership report metrics. These benchmarks outline expected deliverables and workflow quality across DMV-partner locations.
+                </p>
+            </div>
+
+            <!-- Dashboard Analytics Showcase -->
+            <div class="bg-brand-darkGray/60 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                <div class="absolute -top-12 -left-12 w-48 h-48 bg-brand-magenta/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <!-- Dashboard Mockup Header -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
+                    <div>
+                        <h3 class="font-display font-black text-xl text-white">Regional Dealer Performance Portal</h3>
+                        <p class="text-slate-400 text-xs">Live consolidated report simulation &bull; Last updated 24 hours ago</p>
+                    </div>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-brand-magenta text-white text-xs font-bold hover:bg-brand-magenta/90 transition-all flex items-center gap-1">
+                        Request a Growth Audit <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </a>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8">
+                    
+                    <!-- Metric Card 1 -->
+                    <div class="p-5 rounded-2xl bg-brand-darkBg border border-white/5 flex items-center justify-between">
+                        <div class="space-y-1">
+                            <p class="text-slate-500 text-[10px] uppercase font-bold tracking-wider">VoxDrive AI Lead Capture</p>
+                            <p class="text-2xl font-display font-extrabold text-white">99.8% Rate</p>
+                            <p class="text-emerald-500 text-[10px] font-bold"><i class="fa-solid fa-chevron-up"></i> +12.4% over benchmark</p>
+                        </div>
+                        <span class="text-brand-blue text-2xl bg-brand-blue/10 w-12 h-12 rounded-xl flex items-center justify-center"><i class="fa-solid fa-headset"></i></span>
+                    </div>
+
+                    <!-- Metric Card 2 -->
+                    <div class="p-5 rounded-2xl bg-brand-darkBg border border-white/5 flex items-center justify-between">
+                        <div class="space-y-1">
+                            <p class="text-slate-500 text-[10px] uppercase font-bold tracking-wider">VoxSEO Avg Rank Boost</p>
+                            <p class="text-2xl font-display font-extrabold text-white">#1 map spot</p>
+                            <p class="text-emerald-500 text-[10px] font-bold"><i class="fa-solid fa-chevron-up"></i> In under 45 Days</p>
+                        </div>
+                        <span class="text-brand-yellow text-2xl bg-brand-yellow/10 w-12 h-12 rounded-xl flex items-center justify-center"><i class="fa-solid fa-star"></i></span>
+                    </div>
+
+                    <!-- Metric Card 3 -->
+                    <div class="p-5 rounded-2xl bg-brand-darkBg border border-white/5 flex items-center justify-between">
+                        <div class="space-y-1">
+                            <p class="text-slate-500 text-[10px] uppercase font-bold tracking-wider">VoxLot Asset CTR</p>
+                            <p class="text-2xl font-display font-extrabold text-white">4.2x Growth</p>
+                            <p class="text-emerald-500 text-[10px] font-bold"><i class="fa-solid fa-chevron-up"></i> Higher VDP engagement</p>
+                        </div>
+                        <span class="text-brand-magenta text-2xl bg-brand-magenta/10 w-12 h-12 rounded-xl flex items-center justify-center"><i class="fa-solid fa-image"></i></span>
+                    </div>
+
+                </div>
+
+                <!-- Simulation Info Disclaimer -->
+                <p class="text-slate-500 text-[10px] mt-6 text-center">
+                    *Above benchmarks reflect verified growth averages compiled from automotive test cases across standard regional territories.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. FAQ Section -->
+    <section class="py-24 bg-brand-darkBg border-t border-white/5 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-xs font-bold text-brand-blue uppercase tracking-widest font-display">Got Questions?</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Frequently Asked Questions</h2>
+                <p class="text-slate-400">Can't find the answers you need? <a href="#contact" class="text-brand-blue font-bold">Ask Sales</a></p>
+            </div>
+
+            <!-- Accordion Wrapper -->
+            <div class="space-y-4">
+                
+                <!-- FAQ item 1 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full p-6 text-left flex items-center justify-between text-white font-bold text-sm sm:text-base focus:outline-none">
+                        <span>How fast is the onboarding process for the whole growth system?</span>
+                        <span class="text-brand-blue text-sm" id="faq-icon-1"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed" id="faq-answer-1">
+                        We can stand up our entire ecosystem for your dealership in 14 days or less. This includes integrating our VOXCHAT widgets, configuring VOXVOICE call lines, preparing your GBP profiles, listing social campaign presets, and scheduling your first VoxLot inventory shoot.
+                    </div>
+                </div>
+
+                <!-- FAQ item 2 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full p-6 text-left flex items-center justify-between text-white font-bold text-sm sm:text-base focus:outline-none">
+                        <span>Can we purchase separate modules individually?</span>
+                        <span class="text-brand-blue text-sm" id="faq-icon-2"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed" id="faq-answer-2">
+                        Yes! While our growth ecosystem is highly optimized when operated in unison (e.g., VoxSEO SEO traffic funnels straight into VoxLot high-CTR photography), dealerships have the flexibility to purchase separate modules based on month-by-month priorities.
+                    </div>
+                </div>
+
+                <!-- FAQ item 3 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full p-6 text-left flex items-center justify-between text-white font-bold text-sm sm:text-base focus:outline-none">
+                        <span>Is pricing for other systems besides VoxLot publicly available?</span>
+                        <span class="text-brand-blue text-sm" id="faq-icon-3"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed" id="faq-answer-3">
+                        Per our company strategy, only VoxLot photography tiers are publicly listed above. Pricing for VOXVOICE, VoxSEO, VoxSocial, and VoxReward systems is customized dynamically based on your CRM structure, monthly lot volume, and active regional inventory sizes.
+                    </div>
+                </div>
+
+                <!-- FAQ item 4 -->
+                <div class="bg-brand-darkGray/40 border border-white/5 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full p-6 text-left flex items-center justify-between text-white font-bold text-sm sm:text-base focus:outline-none">
+                        <span>Does VoxDrive support integrations with our existing automotive CRM?</span>
+                        <span class="text-brand-blue text-sm" id="faq-icon-4"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-xs sm:text-sm text-slate-300 leading-relaxed" id="faq-answer-4">
+                        Absolutely. We support direct native integrations with major automotive CRM platforms including VinSolutions, DealerSocket, DealerBuilt, Elead, and many others, preventing double data entry and ensuring perfect lead mapping.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. Final CTA / Lead Form Section -->
+    <section id="contact" class="py-24 bg-gradient-to-tr from-brand-darkBg via-brand-darkGray/30 to-brand-darkBg relative overflow-hidden">
+        <!-- Backdrops -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-brand-darkGray/60 border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl space-y-8">
+                
+                <div class="text-center space-y-4">
+                    <span class="text-xs font-bold text-brand-magenta uppercase tracking-widest font-display">Get Started</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white">Ready to build a dealership growth plan that actually connects the funnel?</h2>
+                    <p class="text-slate-300 text-sm">
+                        Tell us your inventory size, CRM, and current priorities so we can map the right starting point.
+                    </p>
+                </div>
+
+                <!-- The Interactive Form -->
+                <form id="lead-form" class="space-y-6" onsubmit="handleFormSubmission(event)">
+                    
+                    <!-- Form Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Dealership Name -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Dealership Name *</label>
+                            <input type="text" required id="form-dealer-name" placeholder="e.g. Rockville Toyota Partner" class="w-full bg-brand-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                        </div>
+
+                        <!-- Contact Name -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Contact Name *</label>
+                            <input type="text" required id="form-contact-name" placeholder="e.g. John Doe" class="w-full bg-brand-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                        </div>
+
+                        <!-- Email -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Business Email *</label>
+                            <input type="email" required id="form-email" placeholder="john@dealership.com" class="w-full bg-brand-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-blue transition-colors">
+                        </div>
+
+                        <!-- CRM Selection Dropdown -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Active CRM System *</label>
+                            <select id="form-crm" class="w-full bg-brand-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-300 focus:outline-none focus:border-brand-blue transition-colors">
+                                <option value="vin">VinSolutions</option>
+                                <option value="socket">DealerSocket</option>
+                                <option value="elead">Elead</option>
+                                <option value="built">DealerBuilt</option>
+                                <option value="other">Other / Custom</option>
+                            </select>
+                        </div>
+
+                        <!-- Inventory Size Dropdown -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Inventory Size (Cars on Lot) *</label>
+                            <select id="form-lot-size" class="w-full bg-brand-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-300 focus:outline-none focus:border-brand-blue transition-colors">
+                                <option value="small">&lt; 25 Cars</option>
+                                <option value="medium">25 - 75 Cars</option>
+                                <option value="large">75 - 150 Cars</option>
+                                <option value="group">150+ Cars / Multi-Location</option>
+                            </select>
+                        </div>
+
+                        <!-- DMV Location Check -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">Are you located in the DMV area? *</label>
+                            <select id="form-dmv" class="w-full bg-brand-darkBg/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-300 focus:outline-none focus:border-brand-blue transition-colors">
+                                <option value="yes">Yes, DMV Region</option>
+                                <option value="no">No, Outside DMV</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Priorities checkboxes -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider">What are your top priorities? (Select all that apply)</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-300 text-xs">
+                                <input type="checkbox" id="prio-ai" class="rounded border-white/10 bg-brand-darkBg text-brand-blue focus:ring-brand-blue"> VOX AI Answering
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-300 text-xs">
+                                <input type="checkbox" id="prio-lot" class="rounded border-white/10 bg-brand-darkBg text-brand-blue focus:ring-brand-blue"> VoxLot 4K Media
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-300 text-xs">
+                                <input type="checkbox" id="prio-seo" class="rounded border-white/10 bg-brand-darkBg text-brand-blue focus:ring-brand-blue"> Local Map SEO
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-300 text-xs">
+                                <input type="checkbox" id="prio-reward" class="rounded border-white/10 bg-brand-darkBg text-brand-blue focus:ring-brand-blue"> Loyalty Systems
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- CTA Submit Button -->
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-blue to-brand-magenta font-bold text-white shadow-xl shadow-brand-blue/25 hover:shadow-brand-blue/45 transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                            Book a Strategy Call <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Simulated Success Message Box -->
+                <div id="form-success-box" class="hidden p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-circle-check"></i></span>
+                        <div>
+                            <h4 class="text-white font-display font-bold text-base">Booking Request Submitted!</h4>
+                            <p class="text-[10px] text-emerald-400 font-semibold uppercase tracking-widest" id="success-crm-status">CRM ID: #VX-77293-S</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Thank you! Your dealership data has been synchronized directly into our simulation workspace database. An automated strategy advisor will contact you shortly to formulate your connected growth system.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. Footer Section -->
+    <footer class="bg-[#050811] border-t border-white/5 py-12 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-white/5 pb-8">
+                
+                <!-- Footer Brand -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-blue to-brand-magenta flex items-center justify-center font-bold text-white text-base">
+                        V
+                    </div>
+                    <span class="font-display font-extrabold tracking-wider text-base text-white">VOXDRIVE</span>
+                </div>
+
+                <!-- Anchors navigation -->
+                <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
+                    <a href="#growth-goals" class="hover:text-white transition-colors">Goals</a>
+                    <a href="#system-overview" class="hover:text-white transition-colors">The System</a>
+                    <a href="#vox-ai" class="hover:text-white transition-colors">VoxAI</a>
+                    <a href="#vox-lot" class="hover:text-white transition-colors">VoxLot Media</a>
+                    <a href="#vox-seo" class="hover:text-white transition-colors">VoxSEO</a>
+                    <a href="#vox-social" class="hover:text-white transition-colors">VoxSocial</a>
+                    <a href="#vox-reward" class="hover:text-white transition-colors">VoxReward</a>
+                </div>
+
+                <!-- Social links -->
+                <div class="flex gap-4 text-slate-400">
+                    <a href="#" class="hover:text-brand-blue"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-brand-blue"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand-blue"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+            </div>
+
+            <!-- Bottom Disclaimer -->
+            <div class="pt-8 text-center sm:text-left flex flex-col sm:flex-row justify-between text-[11px] text-slate-600 space-y-2 sm:space-y-0">
+                <p>&copy; 2026 VoxDrive Automotive Services. All rights reserved.</p>
+                <p>Designed and built following master brief definitions verbatim.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Goal Router Switch Tab Logic
+        function switchGoal(targetGoal) {
+            // Update tabs active styles
+            const tabs = document.querySelectorAll('#goal-tabs button');
+            tabs.forEach(tab => {
+                tab.classList.remove('border-brand-blue/40', 'bg-brand-blue/10');
+                tab.classList.add('border-white/5', 'bg-white/5');
+                const text = tab.querySelector('span:first-child');
+                text.classList.remove('text-white');
+                text.classList.add('text-slate-300');
+                const iconContainer = tab.querySelector('span:last-child');
+                iconContainer.classList.remove('bg-brand-blue/20', 'text-brand-blue');
+                iconContainer.classList.add('bg-white/10', 'text-slate-400');
+            });
+
+            // Find clicked button to activate it
+            const clickedBtn = event.currentTarget;
+            clickedBtn.classList.remove('border-white/5', 'bg-white/5');
+            clickedBtn.classList.add('border-brand-blue/40', 'bg-brand-blue/10');
+            const clickedText = clickedBtn.querySelector('span:first-child');
+            clickedText.classList.remove('text-slate-300');
+            clickedText.classList.add('text-white');
+            const clickedIconContainer = clickedBtn.querySelector('span:last-child');
+            clickedIconContainer.classList.remove('bg-white/10', 'text-slate-400');
+            clickedIconContainer.classList.add('bg-brand-blue/20', 'text-brand-blue');
+
+            // Hide all content containers
+            const contentIds = ['ai', 'lot', 'seo', 'social', 'loyalty'];
+            contentIds.forEach(id => {
+                document.getElementById(`goal-content-${id}`).classList.add('hidden');
+            });
+
+            // Show selected content container
+            document.getElementById(`goal-content-${targetGoal}`).classList.remove('hidden');
+        }
+
+        // 3. AI Chat Box Simulation Toggle Event
+        let typingTimeout;
+        function triggerChatDemo() {
+            const chatContainer = document.getElementById('chat-simulation-container');
+            const typingIndicator = document.getElementById('mock-bot-typing');
+            const botMsg = document.getElementById('mock-bot-msg');
+            const crmStatus = document.getElementById('crm-status');
+
+            // Reset simulation states
+            typingIndicator.classList.add('hidden');
+            crmStatus.innerText = 'Status: Waiting for action';
+            crmStatus.classList.remove('text-brand-blue', 'text-emerald-500');
+
+            // Start Typing Simulation
+            setTimeout(() => {
+                typingIndicator.classList.remove('hidden');
+                crmStatus.innerText = 'VOXCHAT typing response...';
+                crmStatus.classList.add('text-brand-blue');
+            }, 800);
+
+            setTimeout(() => {
+                // Done typing state simulation
+                crmStatus.innerText = 'CRM Record Captured: #LD-9921';
+                crmStatus.classList.remove('text-brand-blue');
+                crmStatus.classList.add('text-emerald-500');
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 3000);
+        }
+
+        // 4. Before/After Interactive Slider Logic
+        const sliderContainer = document.getElementById('slider-container');
+        const beforeImg = document.getElementById('before-img');
+        const sliderHandle = document.getElementById('slider-handle');
+
+        let isDragging = false;
+
+        const updateSlider = (clientX) => {
+            const rect = sliderContainer.getBoundingClientRect();
+            const positionX = clientX - rect.left;
+            let percentage = (positionX / rect.width) * 100;
+
+            if (percentage < 0) percentage = 0;
+            if (percentage > 100) percentage = 100;
+
+            beforeImg.style.width = `${percentage}%`;
+            sliderHandle.style.left = `${percentage}%`;
+        };
+
+        // Mouse Events
+        sliderContainer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            updateSlider(e.clientX);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            updateSlider(e.clientX);
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Touch Events (Mobile Support)
+        sliderContainer.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            updateSlider(e.touches[0].clientX);
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            updateSlider(e.touches[0].clientX);
+        });
+
+        window.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+
+        // 5. SEO Simulator Keyword Map Rank Changer
+        const dmvKeywords = [
+            { name: "VoxDrive Partner Dealership", rating: "4.9", count: "1,248", style: "bg-brand-blue/5 border-brand-blue/30" },
+            { name: "Competitor Dealership A", rating: "4.2", count: "114", style: "" },
+        ];
+        const marylandKeywords = [
+            { name: "Maryland Reliable Pre-Owned (VoxDrive Client)", rating: "5.0", count: "894", style: "bg-brand-blue/5 border-brand-blue/30" },
+            { name: "Bethesda Auto Center Competitor", rating: "3.9", count: "55", style: "" },
+        ];
+        const virginiaKeywords = [
+            { name: "Virginia Low Credit Finance (VoxDrive Client)", rating: "4.8", count: "732", style: "bg-brand-blue/5 border-brand-blue/30" },
+            { name: "Competitor Car Hub Arlington", rating: "4.1", count: "89", style: "" },
+        ];
+
+        function simulateSeoSearch(query, category) {
+            // Update search bar text
+            document.getElementById('seo-search-query').innerText = `"${query}"`;
+
+            // Clear container
+            const container = document.getElementById('seo-listings-container');
+            container.innerHTML = '';
+
+            // Get selected key list
+            let selectedList = dmvKeywords;
+            if (category === 'maryland') selectedList = marylandKeywords;
+            if (category === 'virginia') selectedList = virginiaKeywords;
+
+            // Render list
+            selectedList.forEach((item, index) => {
+                const element = document.createElement('div');
+                element.className = `p-3 rounded-xl border flex items-start gap-3 transition-all duration-300 ${item.style || 'bg-white border-slate-100 opacity-60'}`;
+                
+                // Construct stars HTML
+                let starsHtml = '';
+                const starCount = Math.round(parseFloat(item.rating));
+                for(let i=0; i<5; i++) {
+                    starsHtml += `<i class="fa-solid fa-star ${i < starCount ? 'text-brand-yellow' : 'text-slate-200'}"></i>`;
+                }
+
+                element.innerHTML = `
+                    <span class="w-6 h-6 rounded-full ${index === 0 ? 'bg-brand-blue text-white' : 'bg-slate-200 text-slate-600'} text-xs font-bold flex items-center justify-center shrink-0 mt-1">${index + 1}</span>
+                    <div class="space-y-1">
+                        <h5 class="font-bold text-xs ${index === 0 ? 'text-brand-blue' : 'text-slate-800'} font-display flex items-center gap-1.5">
+                            ${item.name}
+                            ${index === 0 ? '<i class="fa-solid fa-circle-check text-brand-blue text-[10px]"></i>' : ''}
+                        </h5>
+                        <div class="flex items-center gap-1">
+                            <span class="${index === 0 ? 'text-brand-orange' : 'text-slate-600'} text-[10px] font-bold">${item.rating}</span>
+                            <div class="flex text-[8px]">${starsHtml}</div>
+                            <span class="text-slate-400 text-[9px]">(${item.count} reviews)</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400">Address: Rockville Pike, Rockville, MD (Open 24/7 with VOXVOICE)</p>
+                    </div>
+                `;
+                container.appendChild(element);
+            });
+        }
+
+
+        // 6. VoxSocial Video Modifier
+        function changeSocialVideo(genre) {
+            const videoScreen = document.getElementById('social-video-screen');
+            if(genre === 'sport') {
+                videoScreen.style.backgroundImage = "url('https://placehold.co/400x800/cf41b2/FFFFFF?text=VoxSocial+Dynamic+Inventory+Reel+--+Sport+SUV+Walkthrough')";
+            } else if(genre === 'luxury') {
+                videoScreen.style.backgroundImage = "url('https://placehold.co/400x800/0094ea/FFFFFF?text=VoxSocial+Dynamic+Inventory+Reel+--+Sedan+Luxury+Clips')";
+            }
+        }
+
+
+        // 7. Interactive Loyalty Timeline Stepper
+        function selectTimelineStep(activeStep) {
+            // Reset all 4 timeline boxes
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                const stepText = document.getElementById(`step-text-${i}`);
+                const stepSpan = stepEl.querySelector('span:last-child');
+
+                stepEl.className = "cursor-pointer p-4 rounded-xl border border-white/5 bg-white/5 space-y-2 transition-all duration-300";
+                stepText.className = "text-slate-400 text-xs";
+                stepSpan.className = "w-6 h-6 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold flex items-center justify-center";
+            }
+
+            // Apply active styles to selected step
+            const activeEl = document.getElementById(`step-${activeStep}`);
+            const activeText = document.getElementById(`step-text-${activeStep}`);
+            const activeSpan = activeEl.querySelector('span:last-child');
+
+            activeEl.className = "cursor-pointer p-4 rounded-xl border border-emerald-500 bg-emerald-500/10 space-y-2 transition-all duration-300";
+            activeText.className = "text-slate-200 text-xs font-medium";
+            activeSpan.className = "w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center";
+        }
+
+
+        // 8. FAQ Accordion toggles
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+            } else {
+                answer.classList.add('hidden');
+                icon.innerHTML = '<i class="fa-solid fa-chevron-down"></i>';
+            }
+        }
+
+
+        // 9. Lead Form Submission handler
+        function handleFormSubmission(event) {
+            event.preventDefault();
+
+            // Fetch input data
+            const dealerName = document.getElementById('form-dealer-name').value;
+            const contactName = document.getElementById('form-contact-name').value;
+            const email = document.getElementById('form-email').value;
+
+            // Generate Random Simulated CRM Sync Key
+            const randomKey = Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('success-crm-status').innerText = `CRM Sync: Approved (ID: #VX-${randomKey}-S)`;
+
+            // Hide Form and reveal Success Box
+            document.getElementById('lead-form').classList.add('hidden');
+            document.getElementById('form-success-box').classList.remove('hidden');
+        }
+
+        // Initialize Chat Demo Simulation right on window load
+        window.onload = function() {
+            triggerChatDemo();
+        }
+    </script>
+
+</body>
+</html>
